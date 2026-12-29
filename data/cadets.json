@@ -38,6 +38,13 @@
         "icon": "calendar"
       },
       {
+        "title": "Ангийн Instagram хуудас",
+        "subtitle": "Мэдээ, зураг, хамт олны дурсамж (@handle солино)",
+        "url": "#class-instagram-placeholder",
+        "tag": "Instagram",
+        "icon": "instagram"
+      },
+      {
         "title": "Linux & Сүлжээ — Cheat Sheet",
         "subtitle": "Суурь командууд, порт, TCP/IP лавлах",
         "url": "https://cheatography.com/davechild/cheat-sheets/linux-command-line/",
@@ -110,8 +117,18 @@
       "track": "Кибер мөрдөн байцаалт",
       "status": "Идэвхтэй",
       "motto": "Дижитал ул мөр бүрийг нотлох баримт болгон хамгаална.",
-      "badges": ["2026 Элсэлт", "OPSEC Эхлэл", "NFC Verified"],
-      "links": { "github": "https://github.com/xacxvv", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "OPSEC Эхлэл",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "@demo_cadet01",
+        "telegram": "@demo_cadet01",
+        "github": "https://github.com/xacxvv",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "02",
@@ -120,8 +137,17 @@
       "track": "Дижитал криминалистик",
       "status": "Идэвхтэй",
       "motto": "Мэдээллийг нууцалж, үнэнийг хайна.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "03",
@@ -130,8 +156,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Анхаарал, сахилга бат, кибер сонор сэрэмж.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "04",
@@ -140,8 +175,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Хууль ёс, технологийн уулзвар дээр.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "05",
@@ -150,8 +194,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Нэг алхам түрүүлж сэтгэнэ.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "06",
@@ -160,8 +213,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Хуурамч мэдээллээс бодит баримтыг ялгана.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "07",
@@ -170,8 +232,17 @@
       "track": "OSINT шинжилгээ",
       "status": "Идэвхтэй",
       "motto": "Нээлттэй мэдээлэл — нарийн дүгнэлт.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "08",
@@ -180,8 +251,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Мэдлэг бол хамгийн сайн хамгаалалт.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "09",
@@ -190,8 +270,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Аюулгүй сүлжээ, аюулгүй нийгэм.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "10",
@@ -200,8 +289,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Нотлох баримтын бүрэн бүтэн байдал.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "11",
@@ -210,8 +308,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Судалж, хамгаалж, үйлчилнэ.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "12",
@@ -220,8 +327,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Цахим орчинд соёлтой, хууль ёсны оролцоо.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "13",
@@ -230,8 +346,17 @@
       "track": "Сүлжээний аюулгүй байдал",
       "status": "Идэвхтэй",
       "motto": "Эмзэг байдлыг гэмт хэрэгтнээс түрүүлж олно.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "14",
@@ -240,8 +365,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Зөв дадал — найдвартай хамгаалалт.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "15",
@@ -250,8 +384,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Өгөгдөл бүрийн ард үнэн бий.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "16",
@@ -260,8 +403,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Тэвчээр, нарийн шинжилгээ.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "17",
@@ -270,8 +422,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Асуудлыг үндсээр нь шинжилнэ.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "18",
@@ -280,8 +441,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Хурдтай хөгжиж, хариуцлагатай ажиллана.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     },
     {
       "id": "19",
@@ -290,8 +460,17 @@
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Хамтдаа илүү хүчтэй — Кибер мөрдөгчид.",
-      "badges": ["2026 Элсэлт", "NFC Verified"],
-      "links": { "github": "", "tryhackme": "", "email": "" }
+      "badges": [
+        "2026 Элсэлт",
+        "NFC Verified"
+      ],
+      "links": {
+        "instagram": "",
+        "telegram": "",
+        "github": "",
+        "tryhackme": "",
+        "email": ""
+      }
     }
   ]
 }

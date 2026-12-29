@@ -14,7 +14,11 @@ const ICONS = {
   shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
   copy: '<svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
   check: '<svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>',
-  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+  telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
+  github: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>'
 };
 
 const state = {
@@ -339,19 +343,87 @@ function renderCadet(cadet) {
 
   renderBadges(cadet);
 
-  // Social links
+  // Social links (accepts @username, username, or safe https:// URL)
   const socialSection = document.getElementById('social-section');
   const socialWrap = document.getElementById('card-socials');
-  const links = [];
-  if (cadet.links?.github) links.push({ label: 'GitHub', url: cadet.links.github });
-  if (cadet.links?.tryhackme) links.push({ label: 'TryHackMe', url: cadet.links.tryhackme });
-  if (cadet.links?.email) links.push({ label: 'Имэйл', url: `mailto:${cadet.links.email}` });
+  const normalizeSocial = (platform, raw) => {
+    const val = String(raw || '').trim();
+    if (!val) return null;
+    if (platform === 'email') {
+      return { name: 'Имэйл', handle: val, url: `mailto:${val}`, icon: ICONS.mail, ext: false };
+    }
+    const isUrl = /^https?:\/\//i.test(val);
+    if (platform === 'instagram') {
+      if (isUrl) {
+        try {
+          const u = new URL(val);
+          const slug = u.pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
+          return { name: 'Instagram', handle: slug ? `@${slug}` : u.hostname, url: u.href, icon: ICONS.instagram, ext: true };
+        } catch { return null; }
+      }
+      const handle = val.replace(/^@+/, '').replace(/[^a-zA-Z0-9._]/g, '');
+      if (!handle) return null;
+      return { name: 'Instagram', handle: `@${handle}`, url: `https://instagram.com/${encodeURIComponent(handle)}`, icon: ICONS.instagram, ext: true };
+    }
+    if (platform === 'telegram') {
+      if (isUrl) {
+        try {
+          const u = new URL(val);
+          const slug = u.pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
+          return { name: 'Telegram', handle: slug ? `@${slug}` : u.hostname, url: u.href, icon: ICONS.telegram, ext: true };
+        } catch { return null; }
+      }
+      const handle = val.replace(/^@+/, '').replace(/[^a-zA-Z0-9_]/g, '');
+      if (!handle) return null;
+      return { name: 'Telegram', handle: `@${handle}`, url: `https://t.me/${encodeURIComponent(handle)}`, icon: ICONS.telegram, ext: true };
+    }
+    if (platform === 'github') {
+      if (isUrl) {
+        try {
+          const u = new URL(val);
+          const slug = u.pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
+          return { name: 'GitHub', handle: slug || u.hostname, url: u.href, icon: ICONS.github, ext: true };
+        } catch { return null; }
+      }
+      const handle = val.replace(/^@+/, '').replace(/[^a-zA-Z0-9-]/g, '');
+      if (!handle) return null;
+      return { name: 'GitHub', handle, url: `https://github.com/${encodeURIComponent(handle)}`, icon: ICONS.github, ext: true };
+    }
+    if (platform === 'tryhackme') {
+      if (isUrl) {
+        try {
+          const u = new URL(val);
+          const slug = u.pathname.replace(/^\/+|\/+$/g, '').split('/').pop();
+          return { name: 'TryHackMe', handle: slug || u.hostname, url: u.href, icon: ICONS.shield, ext: true };
+        } catch { return null; }
+      }
+      const handle = val.replace(/^@+/, '').replace(/[^a-zA-Z0-9._-]/g, '');
+      if (!handle) return null;
+      return { name: 'TryHackMe', handle, url: `https://tryhackme.com/p/${encodeURIComponent(handle)}`, icon: ICONS.shield, ext: true };
+    }
+    return null;
+  };
+
+  const links = [
+    normalizeSocial('instagram', cadet.links?.instagram),
+    normalizeSocial('telegram', cadet.links?.telegram),
+    normalizeSocial('github', cadet.links?.github),
+    normalizeSocial('tryhackme', cadet.links?.tryhackme),
+    normalizeSocial('email', cadet.links?.email)
+  ].filter(Boolean);
 
   if (links.length) {
     socialWrap.innerHTML = links
-      .map(
-        (l) => `<a class="social-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`
-      )
+      .map((l) => {
+        const attrs = l.ext ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a class="social-link" href="${escapeHtml(l.url)}"${attrs}>
+          ${l.icon}
+          <span class="social-meta">
+            <span class="social-name">${escapeHtml(l.name)}</span>
+            <span class="social-handle">${escapeHtml(l.handle)}</span>
+          </span>
+        </a>`;
+      })
       .join('');
     socialSection.classList.remove('hidden');
   } else {

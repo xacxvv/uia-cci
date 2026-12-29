@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>319-р дамжаа • Кибер гэмт хэрэг судлал — ДХИС Цагдаагийн сургууль</title>
+  <meta name="description" content="Дотоод хэргийн их сургууль, Цагдаагийн сургууль — Кибер гэмт хэрэг судлал хөтөлбөр, 319-р дамжааны сонсогчдын NFC дижитал үнэмлэх, гээгдсэн үнэмлэх мэдэгдэх болон анхны CTF сорилт.">
+  <meta name="theme-color" content="#0c0e11">
+  <!-- [CCI-319 CTF #3] Сайн байна уу, сонсогч! Эх код унших дадал бол мөрдөгчийн суурь зэвсэг: CCI319{1NSP3CT_TH3_S0URC3} -->
+  <meta name="x-cci319-clue" content="CCI319{1NSP3CT_TH3_S0URC3}">
+  <meta property="og:title" content="319-р дамжаа — Кибер гэмт хэрэг судлал | ДХИС">
+  <meta property="og:description" content="Цагдаагийн сургуулийн 319-р дамжааны NFC дижитал үнэмлэх ба кибер сорилт.">
+  <meta property="og:image" content="assets/og-badge.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Үндсэн агуулга руу алгасах</a>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <button type="button" class="brand-mini" id="home-btn" aria-label="319-р дамжааны жагсаалт руу буцах">
+        <img class="brand-mini-mark" src="assets/logo.webp" alt="" width="22" height="22">
+        <span>ДХИС • CCI-319</span>
+      </button>
+
+      <div class="top-actions">
+        <button type="button" class="icon-chip" id="opsec-btn" command="show-modal" commandfor="opsec-dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>OPSEC</span>
+        </button>
+        <button type="button" class="icon-chip" id="directory-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span>19 карт</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Honest Demo Notice -->
+    <div class="demo-banner" id="demo-banner" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 16v-4"/>
+        <path d="M12 8h.01"/>
+      </svg>
+      <span><strong>Туршилтын загвар (319-р дамжаа):</strong> Нэр, утасны дугаар нь жишээ өгөгдөл байна. Бодит мэдээллээ <code>data/cadets.json</code> дотор солиод шинэчилнэ үү.</span>
+    </div>
+
+    <main id="main-content">
+      <!-- ==================== CADET DIGITAL ID VIEW ==================== -->
+      <section id="cadet-view" aria-label="Сонсогчийн дижитал үнэмлэх">
+        <article class="credential-frame">
+          <div class="credential-header">
+            <div class="emblem-wrap">
+              <img class="emblem-img" src="assets/logo.webp" alt="Цагдаагийн сургууль Кибер гэмт хэрэг судлал 319-р дамжааны сүлд лого" width="172" height="172" fetchpriority="high">
+            </div>
+            <div>
+              <p class="org-kicker" id="card-university">Дотоод хэргийн их сургууль</p>
+              <p class="org-school" id="card-school">Цагдаагийн сургууль • Кибер гэмт хэрэг судлал</p>
+            </div>
+          </div>
+
+          <div class="cadet-identity">
+            <div class="cadet-code-row">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/>
+                <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/>
+                <path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/>
+                <path d="M16.37 2a20.16 20.16 0 0 1 0 20"/>
+              </svg>
+              <span id="card-code">319-01</span>
+            </div>
+            <h1 class="cadet-name" id="card-name">Сонсогч 01</h1>
+            <p class="cadet-role" id="card-role">Дамжааны дарга</p>
+          </div>
+
+          <div class="cadet-meta-strip">
+            <div class="meta-cell">
+              <span class="meta-label">Дамжаа</span>
+              <span class="meta-value meta-value--mono" id="card-cohort">319</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Чиглэл</span>
+              <span class="meta-value" id="card-track-short">Кибер</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Төлөв</span>
+              <span class="meta-value meta-value--ok" id="card-status">Идэвхтэй</span>
+            </div>
+          </div>
+
+          <div class="cta-stack">
+            <button type="button" class="btn-primary" id="lost-btn" command="show-modal" commandfor="lost-dialog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <path d="M12 9v4"/>
+                <path d="M12 17h.01"/>
+              </svg>
+              <span>Энэ хавтас олдсон уу?</span>
+            </button>
+
+            <div class="cta-row-2">
+              <a class="btn-secondary" id="call-duty-quick" href="tel:+97670000000">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>Жижүүрт залгах</span>
+              </a>
+              <button type="button" class="btn-secondary" id="jump-ctf-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                  <line x1="4" y1="22" x2="4" y2="15"/>
+                </svg>
+                <span>Нууц CTF сорилт</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="verify-strip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Хувийн мэдээлэл нууцлагдсан • NTAG215 NFC картаар баталгаажсан</span>
+          </p>
+        </article>
+
+        <!-- Tabbed Content Section -->
+        <section class="tabs-section" style="margin-top: 1rem;" aria-label="Дэлгэрэнгүй мэдээлэл">
+          <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Үнэмлэхний хэсгүүд">
+            <button type="button" class="tab-btn" id="tab-profile" role="tab" aria-selected="true" focusgroupstart>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Үнэмлэх</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-hub" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+              <span>Шуурхай цэс</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-ctf" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" y1="22" x2="4" y2="15"/>
+              </svg>
+              <span>Сорилт</span>
+              <span class="tab-badge" id="ctf-tab-badge">0/3</span>
+            </button>
+          </div>
+
+          <div class="panels-stack">
+            <!-- Panel 1: Profile -->
+            <div role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" tabindex="0">
+              <div class="panel-inner">
+                <blockquote class="motto-box" id="card-motto">
+                  Дижитал ул мөр бүрийг нотлох баримт болгон хамгаална.
+                </blockquote>
+
+                <dl class="detail-list">
+                  <div class="detail-row">
+                    <dt>Хөтөлбөр</dt>
+                    <dd id="detail-program">Кибер гэмт хэрэг судлал</dd>
+                  </div>
+                  <div class="detail-row">
+                    <dt>Дамжаа / Он</dt>
+                    <dd id="detail-year">319-р дамжаа • 1-р дамжаа</dd>
+                  </div>
+                  <div class="detail-row">
+                    <dt>Чиглэл</dt>
+                    <dd id="detail-track">Кибер мөрдөн байцаалт</dd>
+                  </div>
+                  <div class="detail-row">
+                    <dt>NFC хаяг</dt>
+                    <dd>
+                      <span class="copy" style="gap: 0.4rem;">
+                        <code id="detail-nfc-url">https://xacxvv.github.io/cci-319/01</code>
+                        <button type="button" class="copy-button" command="--copy" commandfor="detail-nfc-url" aria-label="NFC холбоос хуулах" style="min-inline-size:30px;min-block-size:30px;">
+                          <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                          <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>
+                        </button>
+                        <span class="tip" role="status"></span>
+                      </span>
+                    </dd>
+                  </div>
+                </dl>
+
+                <div class="badges-group">
+                  <h3>Тэмдэг ба амжилт</h3>
+                  <ul class="badge-list" id="card-badges"></ul>
+                </div>
+
+                <div class="badges-group hidden" id="social-section">
+                  <h3>Нээлттэй профайл</h3>
+                  <div class="profile-links" id="card-socials"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Quick Hub -->
+            <div role="tabpanel" id="panel-hub" aria-labelledby="tab-hub" hidden="until-found">
+              <div class="panel-inner">
+                <div>
+                  <h2 class="section-subhead" style="margin-bottom:0.65rem;">319-р дамжааны шуурхай холбоос</h2>
+                  <ul class="quick-list" id="quick-links-list"></ul>
+                </div>
+
+                <div class="advisor-box">
+                  <span class="advisor-title" id="advisor-title">Анги даасан багш</span>
+                  <span class="advisor-name" id="advisor-name">Дамжааны удирдагч</span>
+                  <span class="advisor-meta" id="advisor-office">Цагдаагийн сургууль</span>
+                  <div class="cta-row-2" style="margin-top:0.35rem;">
+                    <a class="btn-secondary" id="advisor-call-link" href="tel:+97699000000">Утсаар залгах</a>
+                    <a class="btn-secondary" id="advisor-mail-link" href="mailto:cci319-advisor@example.mn">Имэйл бичих</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Mini CTF -->
+            <div role="tabpanel" id="panel-ctf" aria-labelledby="tab-ctf" hidden="until-found">
+              <div class="panel-inner">
+                <div>
+                  <div class="ctf-header">
+                    <h2 style="font-size:1.02rem;">319-р дамжааны анхны CTF</h2>
+                    <span class="ctf-progress-text" id="ctf-progress-text">0 / 3</span>
+                  </div>
+                  <p class="ctf-intro">Бүх 3 нууц флагийг тайлаад <strong>“Анхны Мөрдөгч”</strong> дижитал тэмдгээ нээгээрэй!</p>
+                </div>
+
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill" id="ctf-progress-fill"></div>
+                </div>
+
+                <div class="ctf-complete-box hidden" id="ctf-complete-box">
+                  <h3>Баяр хүргэе, сонсогч!</h3>
+                  <p>Та 3/3 даалгаврыг амжилттай тайлж, <strong>319 Анхны Мөрдөгч</strong> тэмдгийг авлаа. Үр дүнгээ анги даасан багшдаа харуулаарай!</p>
+                </div>
+
+                <div class="ctf-list" id="ctf-list"></div>
+
+                <p class="ctf-footnote">
+                  <strong>Кибер санамж:</strong> Энэ даалгавар нь <em>SHA-256 hash</em> ашиглан хариуг шалгаж байгаа боловч статик веб дээр нууц шалгалтыг хэзээ ч бодит нууц үг хамгаалахад ашигладаггүй — жинхэнэ системд баталгаажуулалт үргэлж сервер талд хийгддэг.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================== DIRECTORY VIEW (Root /) ==================== -->
+      <section id="directory-view" class="hidden" aria-label="319-р дамжааны 19 сонсогчийн жагсаалт">
+        <article class="credential-frame">
+          <div class="credential-header">
+            <div class="emblem-wrap">
+              <img class="emblem-img" src="assets/logo.webp" alt="ДХИС Цагдаагийн сургууль Кибер гэмт хэрэг судлал лого" width="172" height="172">
+            </div>
+            <div>
+              <p class="org-kicker">Дотоод хэргийн их сургууль</p>
+              <h1 class="cadet-name" style="margin-top:0.25rem;">319-р дамжаа</h1>
+              <p class="org-school">Цагдаагийн сургууль • Кибер гэмт хэрэг судлал</p>
+            </div>
+          </div>
+
+          <div class="cadet-meta-strip">
+            <div class="meta-cell">
+              <span class="meta-label">Сонсогч</span>
+              <span class="meta-value meta-value--mono" id="dir-count">19</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Дамжаа</span>
+              <span class="meta-value">1-р дамжаа</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Таг</span>
+              <span class="meta-value meta-value--mono">NTAG215</span>
+            </div>
+          </div>
+        </article>
+
+        <section class="tabs-section" style="margin-top:1rem;">
+          <div class="panel-inner">
+            <div class="directory-controls">
+              <label class="sr-only" for="cadet-search">Сонсогч хайх</label>
+              <input class="search-input" id="cadet-search" type="search" placeholder="Нэр, дугаар (319-07) эсвэл үүргээр хайх…">
+            </div>
+            <ul class="cadet-grid" id="cadet-grid"></ul>
+          </div>
+        </section>
+
+        <aside class="nfc-tip-card" style="margin-top:1rem;">
+          <h2>NTAG215 таг бичих товч заавар</h2>
+          <ol>
+            <li><code>data/cadets.json</code> дээрх 19 сонсогчийн нэр, багшийн болон жижүүрийн утсыг солино (нууц/хувийн мэдээлэл бүү оруулаарай!).</li>
+            <li><code>python3 scripts/build_nfc_pages.py</code> ажиллуулахад <code>/01/</code>–<code>/19/</code> хуудас болон <code>nfc-urls.csv</code> шинэчлэгдэнэ.</li>
+            <li>Утсандаа <strong>NFC Tools</strong> суулгаад <em>Write → Add a record → URL/URI</em> дээр <code>https://xacxvv.github.io/cci-319/01</code> гэх мэтээр бичнэ.</li>
+            <li>Бичсэнийхээ дараа <strong>Password Protection</strong> хийж дарж бичихээс хамгаалаарай (<em>permanent lock</em> битгий хийгээрэй).</li>
+            <li>Үнэмлэхний хавтасны <strong>төмөр тэмдэг, соронз, банкны картнаас хол</strong> буланд наана уу.</li>
+          </ol>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>ДХИС • Цагдаагийн сургууль</strong> — Кибер гэмт хэрэг судлал</div>
+      <div>319-р дамжаа • NTAG215 NFC + GitHub Pages</div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL: Lost & Found ==================== -->
+  <dialog id="lost-dialog" closedby="any" aria-labelledby="lost-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <div>
+          <span class="dialog-kicker">Гээгдсэн үнэмлэх</span>
+          <h1 id="lost-title">Энэ хавтсыг буцааж өгөхөд туслаарай</h1>
+        </div>
+        <button type="button" class="dialog-close" command="close" commandfor="lost-dialog" aria-label="Цонх хаах">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p class="dialog-text">
+        Хувийн аюулгүй байдлын үүднээс сонсогчийн гэрийн хаяг, хувийн утасны дугаар энд байхгүй. Доорх <strong>үнэмлэхний кодыг</strong> хэлж сургуулийн жижүүр эсвэл анги даасан багшид мэдэгдэнэ үү.
+      </p>
+
+      <div class="code-copy-card">
+        <div>
+          <span class="code-copy-label">Үнэмлэхний код</span>
+          <span class="code-copy-value" id="lost-code-val">319-01</span>
+        </div>
+        <span class="copy">
+          <button type="button" class="copy-button" command="--copy" commandfor="lost-code-val" aria-label="Үнэмлэхний код хуулах">
+            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>
+          </button>
+          <span class="tip" role="status"></span>
+        </span>
+      </div>
+
+      <div class="contact-option">
+        <div>
+          <span class="contact-option-title" id="lost-duty-title">Сургуулийн жижүүр</span>
+          <span class="contact-option-sub" id="lost-duty-phone">+976 7000-0000</span>
+        </div>
+        <a class="call-btn" id="lost-duty-call" href="tel:+97670000000">Залгах</a>
+      </div>
+
+      <div class="contact-option">
+        <div>
+          <span class="contact-option-title" id="lost-adv-title">Анги даасан багш</span>
+          <span class="contact-option-sub" id="lost-adv-phone">+976 9900-0000</span>
+        </div>
+        <a class="call-btn" id="lost-adv-call" href="tel:+97699000000">Залгах</a>
+      </div>
+
+      <a class="btn-primary" id="lost-sms-btn" href="sms:+97670000000">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Мессежээр мэдэгдэх</span>
+      </a>
+
+      <form method="dialog" class="dialog-footer-form">
+        <button type="submit" class="btn-secondary">Хаах</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL: OPSEC Info ==================== -->
+  <dialog id="opsec-dialog" closedby="any" aria-labelledby="opsec-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <div>
+          <span class="dialog-kicker">OPSEC • Аюулгүй байдал</span>
+          <h1 id="opsec-title">Энэ NFC картанд юу байхгүй вэ?</h1>
+        </div>
+        <button type="button" class="dialog-close" command="close" commandfor="opsec-dialog" aria-label="Цонх хаах">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p class="dialog-text">
+        Үнэмлэхний хавтсанд байх NFC тагийг хэн ч утсаа ойртуулаад уншуулж чадна. Мөн энэ сайт <strong>нээлттэй GitHub репо</strong> дээр байрладаг тул кибер аюулгүй байдлын алтан дүрмийг мөрддөг:
+      </p>
+
+      <ul class="opsec-list">
+        <li><span class="opsec-mark opsec-mark--no">✕</span><span>Регистрийн дугаар, иргэний үнэмлэх болон албаны үнэмлэхний дотоод дугаар <strong>огт байхгүй</strong>.</span></li>
+        <li><span class="opsec-mark opsec-mark--no">✕</span><span>Гэрийн хаяг, хувийн болон гэр бүлийн утасны дугаар, нууц үг <strong>огт байхгүй</strong>.</span></li>
+        <li><span class="opsec-mark opsec-mark--ok">✓</span><span>Зөвхөн 319-р дамжааны нээлттэй код, суралцах холбоос, CTF даалгавар болон жижүүрийн утас байна.</span></li>
+      </ul>
+
+      <form method="dialog" class="dialog-footer-form">
+        <button type="submit" class="btn-primary" autofocus>Ойлголоо</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

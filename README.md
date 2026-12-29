@@ -71,3 +71,14 @@ python3 scripts/build_nfc_pages.py
 1. **Base64:** `Q0NJe1dFTENPTUVfQ0FERVR9` → `CCI{WELCOME_CADET}`
 2. **Hex:** `43 43 49 7B ...` → `CCI{0PS3C_F1R5T}`
 3. **View Source (`index.html` comment / meta tag):** `CCI{1NSP3CT_TH3_S0URC3}`
+4. **Нууц Easter Egg (Сүлд дээр 5 удаа дарах → Forensic Terminal → `secret`):** `CCI{F0R3N51C_SH3LL_V1}` → **Терминал Мөрдөгч** тэмдэг
+
+---
+
+## 5. Футуристик боломжууд
+
+* **NFC Handshake & Decode:** Сонсогчийн үнэмлэх нээгдэхэд ~1 секундийн скан + текст тайлах анимэйшн (*дэлгэцэнд хүрч шууд алгасаж болно*).
+* **3D Металл / Голограмм + 2 талтай карт:** `QR` товчоор 3D эргэж, ар талдаа **офлайн вектор QR код** (`assets/qr/01.svg`–`19.svg`), **SHA-256 fingerprint**, **Харилцагч хадгалах (`.vcf`)** товчийг харуулна.
+* **Тактик HUD:** Курс ахих бүрт (`LVL 01 Cyber Cadet` → `LVL 04 Cyber Investigator`) өөрчлөгдөх түвшин + Улаанбаатарын цаг (`UBT`).
+* **Нууц Forensic Terminal:** Сүлд дээр 5 удаа дарахад `help`, `whoami`, `scan`, `class`, `motto`, `secret` командуудтай терминал нээгдэнэ.
+

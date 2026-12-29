@@ -1497,4 +1497,538 @@ dialog::backdrop {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .nfc-intro {
+    display: none !important;
+  }
 }
+
+/* ==========================================================================
+   FUTURISTIC UPGRADE: NFC Handshake Intro, 3D Tilt/Foil, 2-Sided Flip,
+   Rotating Brass Radar Ring, Live UBT HUD, & Forensic Terminal
+   ========================================================================== */
+
+/* 1. Opening NFC Handshake Overlay (~1.05s, tap to skip) */
+.nfc-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 42%, #181c23 0%, #090b0e 78%);
+  cursor: pointer;
+  transition: opacity 0.38s var(--ease-out), visibility 0.38s var(--ease-out);
+}
+.nfc-intro.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.nfc-intro-inner {
+  width: min(88vw, 310px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.05rem;
+  text-align: center;
+}
+
+.nfc-scanner-ring {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle, rgba(209, 170, 92, 0.14), transparent 72%);
+  border: 1px solid rgba(209, 170, 92, 0.35);
+  box-shadow: 0 0 42px rgba(209, 170, 92, 0.16);
+}
+.nfc-scanner-ring::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-top-color: var(--gold-bright);
+  border-right-color: rgba(209, 170, 92, 0.3);
+  animation: radarSpin 1.15s linear infinite;
+}
+.nfc-scanner-logo {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  opacity: 0.92;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.65));
+}
+.nfc-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), #fff4d2, var(--gold-bright), transparent);
+  box-shadow: 0 0 14px rgba(236, 209, 148, 0.85);
+  animation: scanSweep 1.05s var(--ease-out) infinite;
+}
+
+@keyframes scanSweep {
+  0% { top: 6%; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { top: 94%; opacity: 0; }
+}
+
+.nfc-intro-status {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  min-height: 1.2em;
+}
+.nfc-intro-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+.nfc-intro-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.nfc-intro-bar > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-bronze), var(--gold-bright));
+  animation: introProgress 0.98s var(--ease-out) forwards;
+}
+@keyframes introProgress {
+  to { width: 100%; }
+}
+
+/* 2. Tactical Card Stage, 3D Tilt & Flip */
+.card-stage {
+  perspective: 1150px;
+}
+
+.card-flipper {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 24%;
+}
+.card-flipper:not(.is-flipped) {
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+}
+.card-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  position: relative;
+}
+.card-face--front {
+  z-index: 2;
+}
+.card-face--back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+/* Disable pointer events on whichever side faces away */
+.card-flipper.is-flipped .card-face--front {
+  pointer-events: none;
+}
+.card-flipper:not(.is-flipped) .card-face--back {
+  pointer-events: none;
+}
+
+/* Subtle holographic brushed-gold foil sheen following pointer / gyro */
+.foil-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(
+      ellipse 62% 48% at var(--mx) var(--my),
+      rgba(236, 209, 148, 0.16) 0%,
+      rgba(170, 200, 215, 0.055) 38%,
+      transparent 72%
+    ),
+    linear-gradient(
+      118deg,
+      transparent 28%,
+      rgba(236, 209, 148, 0.06) 46%,
+      rgba(255, 255, 255, 0.05) 50%,
+      transparent 66%
+    );
+  transition: opacity 0.3s ease;
+}
+
+/* Inside-card Tactical HUD Strip (Level • UBT Clock • Flip Button) */
+.card-hud {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+.hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px rgba(70, 181, 135, 0.7);
+  flex: none;
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hud-clock {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.flip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 30px;
+  padding: 0.22rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid rgba(209, 170, 92, 0.34);
+  background: rgba(209, 170, 92, 0.09);
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.16s, border-color 0.16s, transform 0.15s;
+}
+.flip-btn:hover {
+  background: var(--gold-primary);
+  color: var(--ink-on-gold);
+}
+.flip-btn svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+/* Interactive Emblem Button with Rotating Brass Radar Rings */
+.emblem-btn {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.16s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.emblem-btn:active {
+  transform: scale(0.95);
+}
+
+.emblem-ring {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+  opacity: 0.42;
+  animation: radarSpin 28s linear infinite;
+}
+.emblem-ring--inner {
+  inset: 5px;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  opacity: 0.25;
+  animation: radarSpin 19s linear infinite reverse;
+}
+
+@keyframes radarSpin {
+  to { transform: rotate(360deg); }
+}
+
+.emblem-btn .emblem-img {
+  width: 146px;
+  height: 146px;
+}
+
+.easter-hint {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  background: #1d222c;
+  border: 1px solid rgba(209, 170, 92, 0.4);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+.easter-hint.is-visible {
+  opacity: 1;
+}
+
+/* Back Face Layout (QR + Fingerprint + vCard) */
+.back-center {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.7rem;
+  margin: auto 0;
+}
+
+.qr-frame {
+  position: relative;
+  padding: 0.72rem;
+  border-radius: var(--radius-lg);
+  background: #f5f0e6;
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(209, 170, 92, 0.45);
+  display: grid;
+  place-items: center;
+}
+.qr-img {
+  width: 176px;
+  height: 176px;
+  display: block;
+  border-radius: 6px;
+}
+.qr-caption {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+.qr-code-id {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold-bright);
+}
+
+.fingerprint-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.62rem 0.78rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+.fp-label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+.fp-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ok);
+  margin-top: 0.14rem;
+  word-break: break-all;
+}
+
+.back-actions {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.back-whisper {
+  margin: 0;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  opacity: 0.78;
+}
+
+/* Secret Forensic Terminal Dialog */
+.terminal-dialog {
+  width: min(calc(100% - 1.2rem), 480px);
+  border-color: rgba(70, 181, 135, 0.38);
+  background: linear-gradient(180deg, #0d1210 0%, #090c0b 100%);
+}
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.72rem 0.95rem;
+  border-bottom: 1px solid rgba(70, 181, 135, 0.22);
+  background: rgba(70, 181, 135, 0.06);
+}
+.terminal-title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8ee3be;
+}
+.terminal-body {
+  padding: 0.9rem 0.95rem 1rem;
+  display: grid;
+  gap: 0.7rem;
+}
+.terminal-log {
+  margin: 0;
+  height: 220px;
+  overflow-y: auto;
+  padding: 0.65rem 0.72rem;
+  border-radius: var(--radius-sm);
+  background: #060807;
+  border: 1px solid rgba(70, 181, 135, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: #b7e6cf;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.terminal-log .t-gold { color: var(--gold-bright); }
+.terminal-log .t-dim { color: #6e877a; }
+.terminal-log .t-ok { color: #5ce0a3; font-weight: 700; }
+
+.terminal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.term-chip {
+  min-height: 30px;
+  padding: 0.2rem 0.58rem;
+  border-radius: 6px;
+  border: 1px solid rgba(70, 181, 135, 0.3);
+  background: rgba(70, 181, 135, 0.08);
+  color: #9bf0cb;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.term-chip:hover {
+  background: rgba(70, 181, 135, 0.22);
+}
+
+.terminal-form {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: #060807;
+  border: 1px solid rgba(70, 181, 135, 0.32);
+}
+.terminal-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--gold-bright);
+  flex: none;
+}
+.terminal-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #e8fff3;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  outline: none;
+}
+.terminal-run {
+  border: 0;
+  border-radius: 6px;
+  padding: 0.34rem 0.62rem;
+  background: rgba(70, 181, 135, 0.2);
+  color: #9bf0cb;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.terminal-run:hover {
+  background: rgba(70, 181, 135, 0.35);
+}
+
+/* Keep short meta labels from splitting awkwardly */
+.nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 390px) {
+  .hud-clock {
+    display: none;
+  }
+  .qr-img {
+    width: 158px;
+    height: 158px;
+  }
+}
+

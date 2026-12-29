@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate clean GitHub Pages static routes (/01/index.html .. /19/index.html)
-and nfc-urls.csv for writing onto NTAG215 NFC tags.
+"""Generate clean GitHub Pages static routes (/01/index.html .. /19/index.html),
+offline vector QR codes (assets/qr/01.svg .. 19.svg), and nfc-urls.csv.
 
 The physical NFC URLs NEVER contain the changing cohort number (319/329/339/349),
-so the same tags stay valid all 4 years until graduation!
+so the same tags and QR codes stay valid all 4 years until graduation!
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "cadets.json"
+QR_DIR = ROOT / "assets" / "qr"
 
 
 def get_cohort_code(info: dict) -> str:
@@ -74,6 +75,25 @@ def build_redirect_html(cadet: dict, info: dict, cohort_code: str) -> str:
 """
 
 
+def generate_qr_svg(url: str, out_path: Path) -> bool:
+    try:
+        import segno
+    except ImportError:
+        return False
+
+    qr = segno.make(url, error="m")
+    qr.save(
+        str(out_path),
+        scale=6,
+        border=2,
+        dark="#0d1014",
+        light="#f5f0e6",
+        svgclass="qr-svg",
+        xmldecl=False,
+    )
+    return True
+
+
 def main() -> None:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     info = data["classInfo"]
@@ -81,7 +101,10 @@ def main() -> None:
     base_url = info["baseUrl"].rstrip("/")
     cadets = data["cadets"]
 
+    QR_DIR.mkdir(parents=True, exist_ok=True)
+    qr_count = 0
     rows = []
+
     for cadet in cadets:
         cid = str(cadet["id"]).strip()
         code = f"{cohort_code}-{cid}"
@@ -91,6 +114,8 @@ def main() -> None:
             build_redirect_html(cadet, info, cohort_code), encoding="utf-8"
         )
         short_url = f"{base_url}/{cid}"
+        if generate_qr_svg(short_url, QR_DIR / f"{cid}.svg"):
+            qr_count += 1
         rows.append((cid, code, cadet["name"], cadet["role"], short_url))
 
     csv_path = ROOT / "nfc-urls.csv"
@@ -99,7 +124,12 @@ def main() -> None:
         writer.writerow(["ID", "CurrentCode", "Name", "Role", "Permanent_NFC_URL"])
         writer.writerows(rows)
 
-    print(f"Generated {len(rows)} cadet redirect pages (cohort {cohort_code}) and {csv_path.name}.")
+    print(
+        f"Generated {len(rows)} cadet redirect pages (cohort {cohort_code}), "
+        f"{qr_count} QR SVGs, and {csv_path.name}."
+    )
+    if qr_count == 0:
+        print("Note: install 'segno' (pip install segno) to regenerate QR SVGs.")
 
 
 if __name__ == "__main__":

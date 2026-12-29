@@ -15,14 +15,6 @@
     },
     "baseUrl": "https://xacxvv.github.io/uia-cci",
     "isDemo": true,
-    "advisor": {
-      "title": "Анги даасан багш",
-      "name": "Дамжааны удирдагч (туршилтын мэдээлэл)",
-      "office": "Цагдаагийн сургууль — өрөөг энд бичнэ",
-      "phoneDisplay": "+976 9900-0000 (жишээ)",
-      "phoneTel": "+97699000000",
-      "email": "uia-cci-advisor@example.mn"
-    },
     "dutyOfficer": {
       "title": "Сургуулийн жижүүр",
       "note": "Үнэмлэх олдсон тохиолдолд шууд залгаж эсвэл мессежээр мэдэгдэнэ үү.",
@@ -30,13 +22,6 @@
       "phoneTel": "+97670000000"
     },
     "quickLinks": [
-      {
-        "title": "Хичээлийн ба жижүүрийн хуваарь",
-        "subtitle": "Дамжааны 7 хоногийн хуваарь",
-        "url": "#schedule-placeholder",
-        "tag": "Хуваарь",
-        "icon": "calendar"
-      },
       {
         "title": "Linux & Сүлжээ — Cheat Sheet",
         "subtitle": "Суурь командууд, порт, TCP/IP лавлах",

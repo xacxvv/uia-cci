@@ -22,6 +22,7 @@ const ICONS = {
 
 const state = {
   data: null,
+  schedules: null,
   cohortCode: '319',
   cohortLabel: '319-р дамжаа',
   yearNumber: 1,
@@ -433,23 +434,14 @@ function renderCadet(cadet, withIntro = false) {
     .join('');
   socialRow.classList.toggle('hidden', socials.length === 0);
 
-  // Advisor & Lost dialog
+  // Lost dialog (duty officer only — no teacher contact)
   const dutyTel = info.dutyOfficer.phoneTel;
-  const advTel = info.advisor.phoneTel;
   document.getElementById('lost-code-val').textContent = code;
   document.getElementById('lost-duty-title').textContent = info.dutyOfficer.title;
   document.getElementById('lost-duty-phone').textContent = info.dutyOfficer.phoneDisplay;
   document.getElementById('lost-duty-call').href = `tel:${dutyTel}`;
-  document.getElementById('lost-adv-title').textContent = info.advisor.title;
-  document.getElementById('lost-adv-phone').textContent = info.advisor.phoneDisplay;
-  document.getElementById('lost-adv-call').href = `tel:${advTel}`;
   const sms = encodeURIComponent(`Сайн байна уу. ${state.cohortLabel}-ын ${code} үнэмлэх олдлоо. Байршил: `);
   document.getElementById('lost-sms-btn').href = `sms:${dutyTel}?&body=${sms}`;
-
-  document.getElementById('advisor-title').textContent = info.advisor.title;
-  document.getElementById('advisor-sub').textContent = info.school;
-  document.getElementById('advisor-call-link').href = `tel:${advTel}`;
-  document.getElementById('advisor-mail-link').href = `mailto:${info.advisor.email}?subject=${encodeURIComponent(code)}`;
 
   renderEarned();
   document.getElementById('cadet-view').classList.remove('hidden');
@@ -462,10 +454,86 @@ function renderCadet(cadet, withIntro = false) {
   }
 }
 
+function renderSchedules(kind = 'classes') {
+  const list = document.getElementById('sched-list');
+  const updated = document.getElementById('sched-updated');
+  const editLink = document.getElementById('sched-edit-link');
+  if (!list) return;
+
+  const sched = state.schedules;
+  if (!sched) {
+    list.innerHTML = '<p class="sched-empty">Хуваарь одоогоор оруулаагүй байна.</p>';
+    return;
+  }
+
+  if (updated) {
+    updated.textContent = sched.updatedAt ? `Шинэчилсэн: ${sched.updatedAt}` : 'Шинэчилсэн: —';
+  }
+  if (editLink && sched.editUrl) {
+    editLink.href = sched.editUrl;
+  }
+
+  document.querySelectorAll('.seg-btn[data-sched]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.sched === kind));
+  });
+
+  if (kind === 'classes') {
+    const groups = sched.classes || [];
+    if (!groups.length) {
+      list.innerHTML = '<p class="sched-empty">Хичээлийн хуваарь хоосон байна.</p>';
+      return;
+    }
+    list.innerHTML = groups
+      .map((g) => `<div class="sched-group">
+        <div class="sched-day">${escapeHtml(g.day)}</div>
+        ${(g.items || []).map((it) => `<div class="sched-row">
+          <div class="sched-main">
+            <span class="sched-subject">${escapeHtml(it.subject)}</span>
+            <span class="sched-time">${escapeHtml(it.time)}</span>
+          </div>
+          ${it.room ? `<span class="sched-room">${escapeHtml(it.room)}</span>` : ''}
+        </div>`).join('')}
+      </div>`)
+      .join('');
+  } else if (kind === 'exams') {
+    const rows = sched.exams || [];
+    if (!rows.length) {
+      list.innerHTML = '<p class="sched-empty">Шалгалтын хуваарь хоосон байна.</p>';
+      return;
+    }
+    list.innerHTML = `<div class="sched-group">${rows
+      .map((r) => `<div class="sched-row">
+        <div class="sched-main">
+          <span class="sched-subject">${escapeHtml(r.subject)}</span>
+          <span class="sched-time">${escapeHtml(r.date)}${r.time ? ` • ${escapeHtml(r.time)}` : ''}</span>
+        </div>
+        ${r.room ? `<span class="sched-room">${escapeHtml(r.room)}</span>` : ''}
+      </div>`).join('')}</div>`;
+  } else if (kind === 'duty') {
+    const rows = sched.duty || [];
+    if (!rows.length) {
+      list.innerHTML = '<p class="sched-empty">Жижүүрийн хуваарь хоосон байна.</p>';
+      return;
+    }
+    list.innerHTML = `<div class="sched-group">${rows
+      .map((r) => `<div class="sched-row">
+        <div class="sched-main">
+          <span class="sched-subject">${escapeHtml(r.cadets)}</span>
+          <span class="sched-time">${escapeHtml(r.date)}${r.role ? ` • ${escapeHtml(r.role)}` : ''}</span>
+        </div>
+      </div>`).join('')}</div>`;
+  }
+}
+
+function setupSchedules() {
+  document.querySelectorAll('.seg-btn[data-sched]').forEach((btn) => {
+    btn.addEventListener('click', () => renderSchedules(btn.dataset.sched || 'classes'));
+  });
+}
+
 function renderLinks() {
   const ul = document.getElementById('quick-links-list');
   if (!ul) return;
-  // Keep strictly the 4 most useful essential links
   const items = (state.data.classInfo.quickLinks || []).slice(0, 4);
   ul.innerHTML = items.map((item) => {
     const ext = item.url.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
@@ -562,7 +630,7 @@ function renderDirectory(filter = '') {
       if (c) {
         history.pushState({ id: c.id }, '', `?id=${c.id}`);
         renderCadet(c, true);
-        selectTab(document.getElementById('tab-links'));
+        selectTab(document.getElementById('tab-schedule'));
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
@@ -580,6 +648,7 @@ async function init() {
   setupDialogs();
   setupCopyButtons();
   setupTabs();
+  setupSchedules();
   setupTiltAndFlip();
   setupTerminal();
 
@@ -595,9 +664,13 @@ async function init() {
   });
 
   try {
-    const res = await fetch('data/cadets.json', { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    state.data = await res.json();
+    const [cadetsRes, schedRes] = await Promise.all([
+      fetch('data/cadets.json', { cache: 'no-store' }),
+      fetch('data/schedules.json', { cache: 'no-store' }).catch(() => null)
+    ]);
+    if (!cadetsRes.ok) throw new Error(`HTTP ${cadetsRes.status}`);
+    state.data = await cadetsRes.json();
+    state.schedules = schedRes && schedRes.ok ? await schedRes.json() : null;
   } catch {
     document.getElementById('main-content').innerHTML = '<p style="text-align:center;color:#8b95a7;">Өгөгдөл уншихад алдаа гарлаа.</p>';
     return;
@@ -605,6 +678,7 @@ async function init() {
 
   computeCohort(state.data.classInfo);
   document.getElementById('demo-whisper').classList.toggle('hidden', !state.data.classInfo.isDemo);
+  renderSchedules('classes');
   renderLinks();
   renderCtf();
 

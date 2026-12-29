@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <!-- Sleek 0.8s NFC Scan Intro (tap anywhere to skip) -->
@@ -138,10 +138,11 @@
           </div>
         </div>
 
-        <!-- Quiet 2-Tab Sheet -->
-        <section class="sheet" style="margin-top: 1.05rem;" aria-label="Холбоос ба сорилт">
+        <!-- Quiet 3-Tab Sheet (Хуваарь | Холбоос | Сорилт) -->
+        <section class="sheet" style="margin-top: 1.05rem;" aria-label="Хуваарь, холбоос ба сорилт">
           <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Хэсгүүд">
-            <button type="button" class="tab-btn" id="tab-links" role="tab" aria-selected="true" focusgroupstart>Холбоос</button>
+            <button type="button" class="tab-btn" id="tab-schedule" role="tab" aria-selected="true" focusgroupstart>Хуваарь</button>
+            <button type="button" class="tab-btn" id="tab-links" role="tab" aria-selected="false">Холбоос</button>
             <button type="button" class="tab-btn" id="tab-ctf" role="tab" aria-selected="false">
               <span>Сорилт</span>
               <span class="tab-badge" id="ctf-tab-badge">0/3</span>
@@ -149,23 +150,29 @@
           </div>
 
           <div class="panels-stack">
-            <!-- Panel 1: Essential Links -->
-            <div role="tabpanel" id="panel-links" aria-labelledby="tab-links" tabindex="0">
+            <!-- Panel 1: Class / Exam / Duty Schedules -->
+            <div role="tabpanel" id="panel-schedule" aria-labelledby="tab-schedule" tabindex="0">
+              <div class="panel-inner">
+                <div class="seg-bar" role="group" aria-label="Хуваарийн төрөл">
+                  <button type="button" class="seg-btn" data-sched="classes" aria-pressed="true">Хичээл</button>
+                  <button type="button" class="seg-btn" data-sched="exams" aria-pressed="false">Шалгалт</button>
+                  <button type="button" class="seg-btn" data-sched="duty" aria-pressed="false">Жижүүр</button>
+                </div>
+
+                <div class="sched-list" id="sched-list"></div>
+
+                <div class="sched-foot">
+                  <span id="sched-updated">Шинэчилсэн: —</span>
+                  <a class="mini-btn" id="sched-edit-link" href="https://github.com/xacxvv/uia-cci/edit/main/data/schedules.json" target="_blank" rel="noopener noreferrer">Дарга засах ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Essential Links -->
+            <div role="tabpanel" id="panel-links" aria-labelledby="tab-links" hidden="until-found">
               <div class="panel-inner">
                 <ul class="link-list" id="quick-links-list"></ul>
-
                 <div class="earned-row hidden" id="earned-row"></div>
-
-                <div class="advisor-line">
-                  <div>
-                    <strong id="advisor-title">Анги даасан багш</strong>
-                    <span id="advisor-sub">Цагдаагийн сургууль</span>
-                  </div>
-                  <div class="advisor-btns">
-                    <a class="mini-btn" id="advisor-call-link" href="tel:+97699000000">Залгах</a>
-                    <a class="mini-btn" id="advisor-mail-link" href="mailto:uia-cci-advisor@example.mn">Имэйл</a>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -231,7 +238,7 @@
         </button>
       </div>
 
-      <p class="dialog-text">Хувийн утас, хаяг нууцлагдсан. Доорх кодыг хэлж жижүүр эсвэл багшид мэдэгдэнэ үү.</p>
+      <p class="dialog-text">Хувийн утас, хаяг нууцлагдсан. Доорх кодыг хэлж сургуулийн жижүүрт мэдэгдэнэ үү.</p>
 
       <div class="code-copy-card">
         <div>
@@ -253,14 +260,6 @@
           <span class="contact-sub" id="lost-duty-phone">+976 7000-0000</span>
         </div>
         <a class="mini-btn" id="lost-duty-call" href="tel:+97670000000">Залгах</a>
-      </div>
-
-      <div class="contact-option">
-        <div>
-          <span class="contact-title" id="lost-adv-title">Анги даасан багш</span>
-          <span class="contact-sub" id="lost-adv-phone">+976 9900-0000</span>
-        </div>
-        <a class="mini-btn" id="lost-adv-call" href="tel:+97699000000">Залгах</a>
       </div>
 
       <a class="btn-gold" id="lost-sms-btn" href="sms:+97670000000">Мессежээр мэдэгдэх</a>
@@ -315,6 +314,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="app.js?v=4"></script>
+  <script type="module" src="app.js?v=6"></script>
 </body>
 </html>

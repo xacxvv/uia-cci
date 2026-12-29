@@ -175,11 +175,12 @@ summary:focus-visible {
 .brand-mini {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
+  gap: 0.45rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-secondary);
   background: transparent;
@@ -204,20 +205,23 @@ summary:focus-visible {
 .top-actions {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
+  flex-shrink: 0;
 }
 
 .icon-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.32rem;
   min-height: 36px;
-  padding: 0.3rem 0.7rem;
+  padding: 0.3rem 0.62rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.09);
   color: var(--ink-secondary);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   transition: border-color 0.2s, color 0.2s, background-color 0.2s, transform 0.15s;
@@ -546,17 +550,18 @@ summary:focus-visible {
 
 .tab-btn {
   position: relative;
-  flex: 1 0 auto;
+  flex: 1 1 0;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.42rem;
-  min-height: 50px;
-  padding: 0.75rem 0.9rem;
+  gap: 0.34rem;
+  min-height: 48px;
+  padding: 0.7rem 0.45rem;
   background: transparent;
   border: 0;
   color: var(--ink-muted);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 700;
   white-space: nowrap;
   scroll-snap-align: start;
@@ -576,16 +581,16 @@ summary:focus-visible {
   border-block-end: 2.5px solid var(--gold-primary);
 }
 .tab-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   flex: none;
 }
 
 .tab-badge {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  padding: 0.1rem 0.38rem;
+  padding: 0.08rem 0.34rem;
   border-radius: 999px;
   background: var(--gold-soft);
   color: var(--gold-bright);
@@ -601,6 +606,14 @@ summary:focus-visible {
 }
 .panels-stack > [role="tabpanel"] {
   grid-area: 1 / 1;
+}
+.panels-stack > [role="tabpanel"][hidden] {
+  pointer-events: none;
+  z-index: 0;
+}
+.panels-stack > [role="tabpanel"]:not([hidden]) {
+  position: relative;
+  z-index: 2;
 }
 .panel-inner {
   padding: 1.2rem 1.15rem 1.25rem;

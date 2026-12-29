@@ -1,9 +1,10 @@
 /**
- * CCI-319 • University of Internal Affairs — Police School
- * Digital NFC Credential & Mini CTF Client Logic
+ * UIA-CCI • University of Internal Affairs — Police School
+ * Cyber Crime Investigation Digital NFC Credential & Mini CTF
+ * Dynamic cohort progression: currentYear (1..4) -> 319 -> 329 -> 339 -> 349
  */
 
-const STORAGE_KEY = 'cci319_ctf_solved_v1';
+const STORAGE_KEY = 'uia_cci_ctf_solved_v1';
 
 const ICONS = {
   calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
@@ -18,9 +19,24 @@ const ICONS = {
 
 const state = {
   data: null,
+  cohortCode: '319',
+  cohortLabel: '319-р дамжаа',
+  yearNumber: 1,
   cadet: null,
   solved: loadSolved()
 };
+
+function computeCohort(info) {
+  const yr = String(info.currentYear ?? 1);
+  const code = String(info.cohortByYear?.[yr] ?? '319');
+  state.yearNumber = Number(yr) || 1;
+  state.cohortCode = code;
+  state.cohortLabel = `${code}-р дамжаа`;
+}
+
+function getCadetCode(cadet) {
+  return cadet.code || `${state.cohortCode}-${cadet.id}`;
+}
 
 function loadSolved() {
   try {
@@ -73,13 +89,12 @@ async function sha256Hex(text) {
    Dialog Fallbacks (Modern Web Guidance: closedby + command/commandfor)
    ========================================================================== */
 function setupDialogs() {
-  // Fallback for Invoker Commands (`command="show-modal"` / `command="close"`)
   if (!('commandForElement' in HTMLButtonElement.prototype)) {
     document.addEventListener('click', (event) => {
       const btn = event.target.closest('button[command][commandfor]');
       if (!btn) return;
       const cmd = btn.getAttribute('command');
-      if (cmd.startsWith('--copy')) return; // Handled by copy fallback
+      if (cmd.startsWith('--copy')) return;
       const target = document.getElementById(btn.getAttribute('commandfor'));
       if (!(target instanceof HTMLDialogElement)) return;
       if (cmd === 'show-modal' && !target.open) target.showModal();
@@ -87,7 +102,6 @@ function setupDialogs() {
     });
   }
 
-  // Fallback for light-dismiss (`closedby="any"`) in Safari
   if (!('closedBy' in HTMLDialogElement.prototype)) {
     const isOutside = (e, dialog) => {
       const r = dialog.getBoundingClientRect();
@@ -265,12 +279,12 @@ function renderBadges(cadet) {
   if (!list) return;
   const total = state.data.classInfo.ctf.length;
   const items = [...cadet.badges];
-  if (state.solved.size >= total && !items.includes('319 Анхны Мөрдөгч')) {
-    items.push('319 Анхны Мөрдөгч');
+  if (state.solved.size >= total && !items.includes('Кибер Мөрдөгч')) {
+    items.push('Кибер Мөрдөгч');
   }
   list.innerHTML = items
     .map((b) => {
-      const unlocked = b === '319 Анхны Мөрдөгч';
+      const unlocked = b === 'Кибер Мөрдөгч';
       return `<li class="badge-item${unlocked ? ' badge-item--unlocked' : ''}">${ICONS.star}<span>${escapeHtml(b)}</span></li>`;
     })
     .join('');
@@ -279,29 +293,31 @@ function renderBadges(cadet) {
 function renderCadet(cadet) {
   state.cadet = cadet;
   const info = state.data.classInfo;
+  const code = getCadetCode(cadet);
   const nfcUrl = `${info.baseUrl.replace(/\/$/, '')}/${cadet.id}`;
 
-  document.title = `${cadet.code} — ${cadet.name} | ${info.cohort}`;
+  document.title = `${code} — ${cadet.name} | ${info.program}`;
   document.getElementById('card-university').textContent = info.university;
   document.getElementById('card-school').textContent = `${info.school} • ${info.program}`;
-  document.getElementById('card-code').textContent = cadet.code;
+  document.getElementById('card-code').textContent = code;
   document.getElementById('card-name').textContent = cadet.name;
   document.getElementById('card-role').textContent = cadet.role;
-  document.getElementById('card-cohort').textContent = info.cohortCode;
+  document.getElementById('card-cohort').textContent = state.cohortCode;
   document.getElementById('card-track-short').textContent = cadet.track.split(' ')[0];
   document.getElementById('card-status').textContent = cadet.status;
   document.getElementById('card-motto').textContent = cadet.motto;
 
   document.getElementById('detail-program').textContent = info.program;
-  document.getElementById('detail-year').textContent = `${info.cohort} • ${info.yearLabel}`;
+  document.getElementById('detail-year').textContent = `${state.cohortLabel} • ${state.yearNumber}-р курс`;
   document.getElementById('detail-track').textContent = cadet.track;
   document.getElementById('detail-nfc-url').textContent = nfcUrl;
+  document.getElementById('quick-heading').textContent = `${state.cohortLabel} — шуурхай холбоос`;
 
   // Quick call & Lost & Found dialog
   const dutyTel = info.dutyOfficer.phoneTel;
   const advTel = info.advisor.phoneTel;
   document.getElementById('call-duty-quick').href = `tel:${dutyTel}`;
-  document.getElementById('lost-code-val').textContent = cadet.code;
+  document.getElementById('lost-code-val').textContent = code;
   document.getElementById('lost-duty-title').textContent = info.dutyOfficer.title;
   document.getElementById('lost-duty-phone').textContent = info.dutyOfficer.phoneDisplay;
   document.getElementById('lost-duty-call').href = `tel:${dutyTel}`;
@@ -310,7 +326,7 @@ function renderCadet(cadet) {
   document.getElementById('lost-adv-call').href = `tel:${advTel}`;
 
   const smsBody = encodeURIComponent(
-    `Сайн байна уу. ${info.cohort}-ын ${cadet.code} дугаартай албаны үнэмлэх олдлоо. Холбоо барих байршил: `
+    `Сайн байна уу. ${state.cohortLabel}-ын ${code} дугаартай албаны үнэмлэх олдлоо. Холбоо барих байршил: `
   );
   document.getElementById('lost-sms-btn').href = `sms:${dutyTel}?&body=${smsBody}`;
 
@@ -319,9 +335,8 @@ function renderCadet(cadet) {
   document.getElementById('advisor-name').textContent = info.advisor.name;
   document.getElementById('advisor-office').textContent = info.advisor.office;
   document.getElementById('advisor-call-link').href = `tel:${advTel}`;
-  document.getElementById('advisor-mail-link').href = `mailto:${info.advisor.email}?subject=${encodeURIComponent(`${cadet.code} — 319-р дамжаа`)}`;
+  document.getElementById('advisor-mail-link').href = `mailto:${info.advisor.email}?subject=${encodeURIComponent(`${code} — ${state.cohortLabel}`)}`;
 
-  // Badges
   renderBadges(cadet);
 
   // Social links
@@ -343,7 +358,6 @@ function renderCadet(cadet) {
     socialSection.classList.add('hidden');
   }
 
-  // Show cadet view
   document.getElementById('cadet-view').classList.remove('hidden');
   document.getElementById('directory-view').classList.add('hidden');
 }
@@ -423,7 +437,7 @@ function renderCtf() {
               ? `<p class="flag-msg flag-msg--ok">Амжилттай баталгаажлаа!</p>`
               : `<form class="flag-form" data-ctf-id="${escapeHtml(ch.id)}" data-ctf-hash="${escapeHtml(ch.sha256)}" novalidate>
                   <label class="sr-only" for="flag-${escapeHtml(ch.id)}">Флаг оруулах</label>
-                  <input class="flag-input" id="flag-${escapeHtml(ch.id)}" name="flag" type="text" placeholder="CCI319{...}" autocomplete="off" spellcheck="false">
+                  <input class="flag-input" id="flag-${escapeHtml(ch.id)}" name="flag" type="text" placeholder="CCI{...}" autocomplete="off" spellcheck="false">
                   <button type="submit" class="flag-submit">Шалгах</button>
                 </form>
                 <p class="flag-msg" id="msg-${escapeHtml(ch.id)}" role="status"></p>`
@@ -441,7 +455,7 @@ function renderCtf() {
       const msg = document.getElementById(`msg-${id}`);
       const candidate = input.value.trim();
       if (!candidate) {
-        msg.textContent = 'Флагаа оруулна уу (жишээ: CCI319{...}).';
+        msg.textContent = 'Флагаа оруулна уу (жишээ: CCI{...}).';
         msg.className = 'flag-msg flag-msg--err';
         return;
       }
@@ -472,27 +486,31 @@ function renderDirectory(filter = '') {
   const q = filter.trim().toLowerCase();
   const list = state.data.cadets.filter((c) => {
     if (!q) return true;
+    const code = getCadetCode(c).toLowerCase();
     return (
-      c.code.toLowerCase().includes(q) ||
+      code.includes(q) ||
       c.name.toLowerCase().includes(q) ||
       c.role.toLowerCase().includes(q) ||
       c.id.includes(q)
     );
   });
 
+  document.getElementById('dir-cohort-title').textContent = state.cohortLabel;
   document.getElementById('dir-count').textContent = String(state.data.cadets.length);
+  document.getElementById('dir-year').textContent = `${state.yearNumber}-р`;
 
   grid.innerHTML = list
-    .map(
-      (c) => `
+    .map((c) => {
+      const code = getCadetCode(c);
+      return `
       <li>
         <a class="cadet-tile" href="?id=${encodeURIComponent(c.id)}" data-cadet-id="${escapeHtml(c.id)}">
-          <span class="cadet-tile-code">${escapeHtml(c.code)}</span>
+          <span class="cadet-tile-code">${escapeHtml(code)}</span>
           <span class="cadet-tile-name">${escapeHtml(c.name)}</span>
           <span class="cadet-tile-role">${escapeHtml(c.role)}</span>
         </a>
-      </li>`
-    )
+      </li>`;
+    })
     .join('');
 
   grid.querySelectorAll('.cadet-tile').forEach((link) => {
@@ -511,7 +529,7 @@ function renderDirectory(filter = '') {
 }
 
 function showDirectory() {
-  document.title = `${state.data.classInfo.cohort} • ${state.data.classInfo.program}`;
+  document.title = `${state.cohortLabel} • ${state.data.classInfo.program}`;
   document.getElementById('cadet-view').classList.add('hidden');
   document.getElementById('directory-view').classList.remove('hidden');
   renderDirectory(document.getElementById('cadet-search').value || '');
@@ -559,7 +577,10 @@ async function init() {
     return;
   }
 
+  computeCohort(state.data.classInfo);
+  document.getElementById('demo-cohort').textContent = state.cohortLabel;
   document.getElementById('demo-banner').classList.toggle('hidden', !state.data.classInfo.isDemo);
+  document.getElementById('footer-admission').textContent = state.data.classInfo.admissionClass || 'UIA-CCI';
 
   renderQuickLinks();
   renderCtf();

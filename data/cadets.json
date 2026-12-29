@@ -5,10 +5,15 @@
     "school": "Цагдаагийн сургууль",
     "program": "Кибер гэмт хэрэг судлал",
     "programEn": "Cyber Crime Investigation",
-    "cohort": "319-р дамжаа",
-    "cohortCode": "319",
-    "yearLabel": "1-р дамжаа • 2026–2027",
-    "baseUrl": "https://xacxvv.github.io/cci-319",
+    "currentYear": 1,
+    "admissionClass": "2026–2030",
+    "cohortByYear": {
+      "1": "319",
+      "2": "329",
+      "3": "339",
+      "4": "349"
+    },
+    "baseUrl": "https://xacxvv.github.io/uia-cci",
     "isDemo": true,
     "advisor": {
       "title": "Анги даасан багш",
@@ -16,7 +21,7 @@
       "office": "Цагдаагийн сургууль — өрөөг энд бичнэ",
       "phoneDisplay": "+976 9900-0000 (жишээ)",
       "phoneTel": "+97699000000",
-      "email": "cci319-advisor@example.mn"
+      "email": "uia-cci-advisor@example.mn"
     },
     "dutyOfficer": {
       "title": "Сургуулийн жижүүр",
@@ -27,7 +32,7 @@
     "quickLinks": [
       {
         "title": "Хичээлийн ба жижүүрийн хуваарь",
-        "subtitle": "319-р дамжааны 7 хоногийн хуваарь",
+        "subtitle": "Дамжааны 7 хоногийн хуваарь",
         "url": "#schedule-placeholder",
         "tag": "Хуваарь",
         "icon": "calendar"
@@ -69,9 +74,9 @@
         "category": "Encoding",
         "prompt": "Хэргийн тэмдэглэлээс олдсон дараах Base64 кодыг тайлж флагийг оруулна уу.",
         "artifactLabel": "Тэмдэглэл #A1",
-        "artifact": "Q0NJMzE5e1dFTENPTUVfQ0FERVR9",
+        "artifact": "Q0NJe1dFTENPTUVfQ0FERVR9",
         "hint": "Base64 кодлол нь нууцлал биш. Утасныхаа хөтөч дээр 'Base64 decode' хайгаад эсвэл терминалд base64 -d ашиглаарай.",
-        "sha256": "05a647baed5a82522dfce21e8c3d1ec8e20a4d8142c322ca8630298efcae41c6"
+        "sha256": "6a3493dfdaf0f83d988cd08ec7191526686a5145d84ead4e9b114dd91825e113"
       },
       {
         "id": "level2",
@@ -80,9 +85,9 @@
         "category": "Forensics",
         "prompt": "Пакет шинжилгээний үед илэрсэн дараах Hex (16-тын тооллын систем) мөрийг ASCII текст рүү хөрвүүлээрэй.",
         "artifactLabel": "Packet Dump #02",
-        "artifact": "43 43 49 33 31 39 7B 30 50 53 33 43 5F 46 31 52 35 54 7D",
+        "artifact": "43 43 49 7B 30 50 53 33 43 5F 46 31 52 35 54 7D",
         "hint": "Жишээ: 0x43 = 'C', 0x49 = 'I'. Hex to ASCII хөрвүүлэгч ашиглаад тайлна уу.",
-        "sha256": "b0708e84b56c8ea6c327e67fa4ec4e0d0852a9fe45af2e4f9750ce568144b336"
+        "sha256": "b7a1ddb73d0a81213b97d5617af949a6bd554dca1cfa082ecbcdeaa51739097f"
       },
       {
         "id": "level3",
@@ -92,242 +97,200 @@
         "prompt": "Энэ веб хуудасны эх код (HTML comment эсвэл meta tag) дотор 3 дахь флаг нуугдсан байна. Хайж олоод баталгаажуул!",
         "artifactLabel": "Зөвлөгөө",
         "artifact": "Компьютер дээр Ctrl+U эсвэл Inspect → Elements. Гар утсан дээр GitHub репогийн index.html файлыг шалгаж болно.",
-        "hint": "index.html дотор 'CCI319{' эсвэл 'x-cci319-clue' гэж хайгаарай.",
-        "sha256": "8287490ce9f5f40f005694af2f74b08203adb894e96b5e5071e9f159d1adff52"
+        "hint": "index.html дотор 'CCI{' эсвэл 'x-uia-cci-clue' гэж хайгаарай.",
+        "sha256": "6be59cc6b633985680b6d6b7e54c194cbc9a59301cb509d98490ded42f1e6020"
       }
     ]
   },
   "cadets": [
     {
       "id": "01",
-      "code": "319-01",
       "name": "Сонсогч 01",
-      "initials": "01",
       "role": "Дамжааны дарга",
       "track": "Кибер мөрдөн байцаалт",
       "status": "Идэвхтэй",
       "motto": "Дижитал ул мөр бүрийг нотлох баримт болгон хамгаална.",
-      "badges": ["319 Элсэгч", "OPSEC Эхлэл", "NFC Verified"],
-      "links": {
-        "github": "https://github.com/xacxvv",
-        "tryhackme": "",
-        "email": ""
-      }
+      "badges": ["2026 Элсэлт", "OPSEC Эхлэл", "NFC Verified"],
+      "links": { "github": "https://github.com/xacxvv", "tryhackme": "", "email": "" }
     },
     {
       "id": "02",
-      "code": "319-02",
       "name": "Сонсогч 02",
-      "initials": "02",
       "role": "1-р хэсгийн дарга",
       "track": "Дижитал криминалистик",
       "status": "Идэвхтэй",
       "motto": "Мэдээллийг нууцалж, үнэнийг хайна.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "03",
-      "code": "319-03",
       "name": "Сонсогч 03",
-      "initials": "03",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Анхаарал, сахилга бат, кибер сонор сэрэмж.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "04",
-      "code": "319-04",
       "name": "Сонсогч 04",
-      "initials": "04",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Хууль ёс, технологийн уулзвар дээр.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "05",
-      "code": "319-05",
       "name": "Сонсогч 05",
-      "initials": "05",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Нэг алхам түрүүлж сэтгэнэ.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "06",
-      "code": "319-06",
       "name": "Сонсогч 06",
-      "initials": "06",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Хуурамч мэдээллээс бодит баримтыг ялгана.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "07",
-      "code": "319-07",
       "name": "Сонсогч 07",
-      "initials": "07",
       "role": "2-р хэсгийн дарга",
       "track": "OSINT шинжилгээ",
       "status": "Идэвхтэй",
       "motto": "Нээлттэй мэдээлэл — нарийн дүгнэлт.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "08",
-      "code": "319-08",
       "name": "Сонсогч 08",
-      "initials": "08",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Мэдлэг бол хамгийн сайн хамгаалалт.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "09",
-      "code": "319-09",
       "name": "Сонсогч 09",
-      "initials": "09",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Аюулгүй сүлжээ, аюулгүй нийгэм.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "10",
-      "code": "319-10",
       "name": "Сонсогч 10",
-      "initials": "10",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Нотлох баримтын бүрэн бүтэн байдал.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "11",
-      "code": "319-11",
       "name": "Сонсогч 11",
-      "initials": "11",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Судалж, хамгаалж, үйлчилнэ.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "12",
-      "code": "319-12",
       "name": "Сонсогч 12",
-      "initials": "12",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Цахим орчинд соёлтой, хууль ёсны оролцоо.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "13",
-      "code": "319-13",
       "name": "Сонсогч 13",
-      "initials": "13",
       "role": "3-р хэсгийн дарга",
       "track": "Сүлжээний аюулгүй байдал",
       "status": "Идэвхтэй",
       "motto": "Эмзэг байдлыг гэмт хэрэгтнээс түрүүлж олно.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "14",
-      "code": "319-14",
       "name": "Сонсогч 14",
-      "initials": "14",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Зөв дадал — найдвартай хамгаалалт.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "15",
-      "code": "319-15",
       "name": "Сонсогч 15",
-      "initials": "15",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Өгөгдөл бүрийн ард үнэн бий.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "16",
-      "code": "319-16",
       "name": "Сонсогч 16",
-      "initials": "16",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Тэвчээр, нарийн шинжилгээ.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "17",
-      "code": "319-17",
       "name": "Сонсогч 17",
-      "initials": "17",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Асуудлыг үндсээр нь шинжилнэ.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "18",
-      "code": "319-18",
       "name": "Сонсогч 18",
-      "initials": "18",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
       "motto": "Хурдтай хөгжиж, хариуцлагатай ажиллана.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     },
     {
       "id": "19",
-      "code": "319-19",
       "name": "Сонсогч 19",
-      "initials": "19",
       "role": "Сонсогч",
       "track": "Кибер гэмт хэрэг судлал",
       "status": "Идэвхтэй",
-      "motto": "Хамтдаа илүү хүчтэй — 319-р дамжаа.",
-      "badges": ["319 Элсэгч", "NFC Verified"],
+      "motto": "Хамтдаа илүү хүчтэй — Кибер мөрдөгчид.",
+      "badges": ["2026 Элсэлт", "NFC Verified"],
       "links": { "github": "", "tryhackme": "", "email": "" }
     }
   ]

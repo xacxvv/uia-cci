@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>319-р дамжаа • Кибер гэмт хэрэг судлал — ДХИС Цагдаагийн сургууль</title>
-  <meta name="description" content="Дотоод хэргийн их сургууль, Цагдаагийн сургууль — Кибер гэмт хэрэг судлал хөтөлбөр, 319-р дамжааны сонсогчдын NFC дижитал үнэмлэх, гээгдсэн үнэмлэх мэдэгдэх болон анхны CTF сорилт.">
+  <title>UIA-CCI • Кибер гэмт хэрэг судлал — ДХИС Цагдаагийн сургууль</title>
+  <meta name="description" content="Дотоод хэргийн их сургууль, Цагдаагийн сургууль — Кибер гэмт хэрэг судлал хөтөлбөрийн сонсогчдын NFC дижитал үнэмлэх, гээгдсэн үнэмлэх мэдэгдэх болон анхны CTF сорилт.">
   <meta name="theme-color" content="#0c0e11">
-  <!-- [CCI-319 CTF #3] Сайн байна уу, сонсогч! Эх код унших дадал бол мөрдөгчийн суурь зэвсэг: CCI319{1NSP3CT_TH3_S0URC3} -->
-  <meta name="x-cci319-clue" content="CCI319{1NSP3CT_TH3_S0URC3}">
-  <meta property="og:title" content="319-р дамжаа — Кибер гэмт хэрэг судлал | ДХИС">
-  <meta property="og:description" content="Цагдаагийн сургуулийн 319-р дамжааны NFC дижитал үнэмлэх ба кибер сорилт.">
+  <!-- [UIA-CCI CTF #3] Сайн байна уу, Кибер мөрдөгч! Эх код унших дадал бол суурь зэвсэг: CCI{1NSP3CT_TH3_S0URC3} -->
+  <meta name="x-uia-cci-clue" content="CCI{1NSP3CT_TH3_S0URC3}">
+  <meta property="og:title" content="UIA-CCI — Кибер гэмт хэрэг судлал | ДХИС">
+  <meta property="og:description" content="Цагдаагийн сургуулийн Кибер гэмт хэрэг судлал хөтөлбөрийн NFC дижитал үнэмлэх ба кибер сорилт.">
   <meta property="og:image" content="assets/og-badge.jpg">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -24,9 +24,9 @@
   <div class="app-shell">
     <!-- Top Bar -->
     <header class="top-bar">
-      <button type="button" class="brand-mini" id="home-btn" aria-label="319-р дамжааны жагсаалт руу буцах">
+      <button type="button" class="brand-mini" id="home-btn" aria-label="Дамжааны жагсаалт руу буцах">
         <img class="brand-mini-mark" src="assets/logo.webp" alt="" width="22" height="22">
-        <span>CCI-319</span>
+        <span>UIA-CCI</span>
       </button>
 
       <div class="top-actions">
@@ -56,7 +56,7 @@
         <path d="M12 16v-4"/>
         <path d="M12 8h.01"/>
       </svg>
-      <span><strong>Туршилтын загвар (319-р дамжаа):</strong> Нэр, утасны дугаар нь жишээ өгөгдөл байна. Бодит мэдээллээ <code>data/cadets.json</code> дотор солиод шинэчилнэ үү.</span>
+      <span><strong>Туршилтын загвар (<span id="demo-cohort">319-р дамжаа</span>):</strong> Нэр, утас нь жишээ өгөгдөл. Бодит мэдээллээ <code>data/cadets.json</code> дотор солино. Жил бүр <code>currentYear</code> (1→4) солиход <strong>319→329→339→349</strong> болж шинэчлэгдэнэ.</span>
     </div>
 
     <main id="main-content">
@@ -65,7 +65,7 @@
         <article class="credential-frame">
           <div class="credential-header">
             <div class="emblem-wrap">
-              <img class="emblem-img" src="assets/logo.webp" alt="Цагдаагийн сургууль Кибер гэмт хэрэг судлал 319-р дамжааны сүлд лого" width="172" height="172" fetchpriority="high">
+              <img class="emblem-img" src="assets/logo.webp" alt="Цагдаагийн сургууль Кибер гэмт хэрэг судлал хөтөлбөрийн сүлд лого" width="172" height="172" fetchpriority="high">
             </div>
             <div>
               <p class="org-kicker" id="card-university">Дотоод хэргийн их сургууль</p>
@@ -180,17 +180,17 @@
                   </div>
                   <div class="detail-row">
                     <dt>Дамжаа / Он</dt>
-                    <dd id="detail-year">319-р дамжаа • 1-р дамжаа</dd>
+                    <dd id="detail-year">319-р дамжаа • 1-р курс</dd>
                   </div>
                   <div class="detail-row">
                     <dt>Чиглэл</dt>
                     <dd id="detail-track">Кибер мөрдөн байцаалт</dd>
                   </div>
                   <div class="detail-row">
-                    <dt>NFC хаяг</dt>
+                    <dt>Тогтмол NFC</dt>
                     <dd>
                       <span class="copy" style="gap: 0.4rem;">
-                        <code id="detail-nfc-url">https://xacxvv.github.io/cci-319/01</code>
+                        <code id="detail-nfc-url">https://xacxvv.github.io/uia-cci/01</code>
                         <button type="button" class="copy-button" command="--copy" commandfor="detail-nfc-url" aria-label="NFC холбоос хуулах" style="min-inline-size:30px;min-block-size:30px;">
                           <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                           <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>
@@ -217,7 +217,7 @@
             <div role="tabpanel" id="panel-hub" aria-labelledby="tab-hub" hidden="until-found">
               <div class="panel-inner">
                 <div>
-                  <h2 class="section-subhead" style="margin-bottom:0.65rem;">319-р дамжааны шуурхай холбоос</h2>
+                  <h2 class="section-subhead" style="margin-bottom:0.65rem;" id="quick-heading">Шуурхай холбоос</h2>
                   <ul class="quick-list" id="quick-links-list"></ul>
                 </div>
 
@@ -227,7 +227,7 @@
                   <span class="advisor-meta" id="advisor-office">Цагдаагийн сургууль</span>
                   <div class="cta-row-2" style="margin-top:0.35rem;">
                     <a class="btn-secondary" id="advisor-call-link" href="tel:+97699000000">Утсаар залгах</a>
-                    <a class="btn-secondary" id="advisor-mail-link" href="mailto:cci319-advisor@example.mn">Имэйл бичих</a>
+                    <a class="btn-secondary" id="advisor-mail-link" href="mailto:uia-cci-advisor@example.mn">Имэйл бичих</a>
                   </div>
                 </div>
               </div>
@@ -238,10 +238,10 @@
               <div class="panel-inner">
                 <div>
                   <div class="ctf-header">
-                    <h2 style="font-size:1.02rem;">319-р дамжааны анхны CTF</h2>
+                    <h2 style="font-size:1.02rem;">Анхны CTF сорилт</h2>
                     <span class="ctf-progress-text" id="ctf-progress-text">0 / 3</span>
                   </div>
-                  <p class="ctf-intro">Бүх 3 нууц флагийг тайлаад <strong>“Анхны Мөрдөгч”</strong> дижитал тэмдгээ нээгээрэй!</p>
+                  <p class="ctf-intro">Бүх 3 нууц флагийг тайлаад <strong>“Кибер Мөрдөгч”</strong> дижитал тэмдгээ нээгээрэй!</p>
                 </div>
 
                 <div class="progress-track" aria-hidden="true">
@@ -249,8 +249,8 @@
                 </div>
 
                 <div class="ctf-complete-box hidden" id="ctf-complete-box">
-                  <h3>Баяр хүргэе, сонсогч!</h3>
-                  <p>Та 3/3 даалгаврыг амжилттай тайлж, <strong>319 Анхны Мөрдөгч</strong> тэмдгийг авлаа. Үр дүнгээ анги даасан багшдаа харуулаарай!</p>
+                  <h3>Баяр хүргэе, Кибер мөрдөгч!</h3>
+                  <p>Та 3/3 даалгаврыг амжилттай тайлж, <strong>Кибер Мөрдөгч</strong> тэмдгийг авлаа. Үр дүнгээ анги даасан багшдаа харуулаарай!</p>
                 </div>
 
                 <div class="ctf-list" id="ctf-list"></div>
@@ -265,7 +265,7 @@
       </section>
 
       <!-- ==================== DIRECTORY VIEW (Root /) ==================== -->
-      <section id="directory-view" class="hidden" aria-label="319-р дамжааны 19 сонсогчийн жагсаалт">
+      <section id="directory-view" class="hidden" aria-label="19 сонсогчийн жагсаалт">
         <article class="credential-frame">
           <div class="credential-header">
             <div class="emblem-wrap">
@@ -273,7 +273,7 @@
             </div>
             <div>
               <p class="org-kicker">Дотоод хэргийн их сургууль</p>
-              <h1 class="cadet-name" style="margin-top:0.25rem;">319-р дамжаа</h1>
+              <h1 class="cadet-name" style="margin-top:0.25rem;" id="dir-cohort-title">319-р дамжаа</h1>
               <p class="org-school">Цагдаагийн сургууль • Кибер гэмт хэрэг судлал</p>
             </div>
           </div>
@@ -284,8 +284,8 @@
               <span class="meta-value meta-value--mono" id="dir-count">19</span>
             </div>
             <div class="meta-cell">
-              <span class="meta-label">Дамжаа</span>
-              <span class="meta-value meta-value--mono">1-р</span>
+              <span class="meta-label">Курс</span>
+              <span class="meta-value meta-value--mono" id="dir-year">1-р</span>
             </div>
             <div class="meta-cell">
               <span class="meta-label">Таг</span>
@@ -298,20 +298,20 @@
           <div class="panel-inner">
             <div class="directory-controls">
               <label class="sr-only" for="cadet-search">Сонсогч хайх</label>
-              <input class="search-input" id="cadet-search" type="search" placeholder="Нэр, код (319-07) хайх…">
+              <input class="search-input" id="cadet-search" type="search" placeholder="Нэр, код эсвэл үүрэг хайх…">
             </div>
             <ul class="cadet-grid" id="cadet-grid"></ul>
           </div>
         </section>
 
         <aside class="nfc-tip-card" style="margin-top:1rem;">
-          <h2>NTAG215 таг бичих товч заавар</h2>
+          <h2>4 жил төгстөл өөрчлөгдөхгүй NFC холбоос</h2>
           <ol>
-            <li><code>data/cadets.json</code> дээрх 19 сонсогчийн нэр, багшийн болон жижүүрийн утсыг солино (нууц/хувийн мэдээлэл бүү оруулаарай!).</li>
-            <li><code>python3 scripts/build_nfc_pages.py</code> ажиллуулахад <code>/01/</code>–<code>/19/</code> хуудас болон <code>nfc-urls.csv</code> шинэчлэгдэнэ.</li>
-            <li>Утсандаа <strong>NFC Tools</strong> суулгаад <em>Write → Add a record → URL/URI</em> дээр <code>https://xacxvv.github.io/cci-319/01</code> гэх мэтээр бичнэ.</li>
-            <li>Бичсэнийхээ дараа <strong>Password Protection</strong> хийж дарж бичихээс хамгаалаарай (<em>permanent lock</em> битгий хийгээрэй).</li>
-            <li>Үнэмлэхний хавтасны <strong>төмөр тэмдэг, соронз, банкны картнаас хол</strong> буланд наана уу.</li>
+            <li>Домайн дээр <code>319</code> гэх мэт хувьсах дугаар <strong>огт ороогүй</strong>: <code>https://xacxvv.github.io/uia-cci/01</code> – <code>/19</code>.</li>
+            <li>Жил бүр дамжаа ахихад <code>data/cadets.json</code> дээр <code>currentYear</code> утгыг <code>1→2→3→4</code> болгоход бүх карт <strong>319 → 329 → 339 → 349</strong> болж шинэчлэгдэнэ.</li>
+            <li><code>python3 scripts/build_nfc_pages.py</code> ажиллуулж <code>/01/</code>–<code>/19/</code> хуудас, <code>nfc-urls.csv</code>-г шинэчилнэ.</li>
+            <li><strong>NFC Tools</strong> аппаар таг руу бичээд <strong>Password Protection</strong> хийгээрэй (<em>permanent lock</em> битгий хийгээрэй).</li>
+            <li>Хавтасны <strong>төмөр тэмдэг, соронз, банкны картнаас хол</strong> буланд наана уу.</li>
           </ol>
         </aside>
       </section>
@@ -319,7 +319,7 @@
 
     <footer class="site-footer">
       <div><strong>ДХИС • Цагдаагийн сургууль</strong> — Кибер гэмт хэрэг судлал</div>
-      <div>319-р дамжаа • NTAG215 NFC + GitHub Pages</div>
+      <div><span id="footer-admission">2026–2030</span> • NTAG215 NFC + GitHub Pages</div>
     </footer>
   </div>
 
@@ -403,7 +403,7 @@
       <ul class="opsec-list">
         <li><span class="opsec-mark opsec-mark--no">✕</span><span>Регистрийн дугаар, иргэний үнэмлэх болон албаны үнэмлэхний дотоод дугаар <strong>огт байхгүй</strong>.</span></li>
         <li><span class="opsec-mark opsec-mark--no">✕</span><span>Гэрийн хаяг, хувийн болон гэр бүлийн утасны дугаар, нууц үг <strong>огт байхгүй</strong>.</span></li>
-        <li><span class="opsec-mark opsec-mark--ok">✓</span><span>Зөвхөн 319-р дамжааны нээлттэй код, суралцах холбоос, CTF даалгавар болон жижүүрийн утас байна.</span></li>
+        <li><span class="opsec-mark opsec-mark--ok">✓</span><span>Зөвхөн нээлттэй код, суралцах холбоос, CTF даалгавар болон жижүүрийн утас байна.</span></li>
       </ul>
 
       <form method="dialog" class="dialog-footer-form">

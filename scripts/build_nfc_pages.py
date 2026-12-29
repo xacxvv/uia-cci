@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Generate clean GitHub Pages static routes (/01/index.html .. /19/index.html)
-and nfc-urls.csv for writing onto NTAG215 NFC tags."""
+and nfc-urls.csv for writing onto NTAG215 NFC tags.
+
+The physical NFC URLs NEVER contain the changing cohort number (319/329/339/349),
+so the same tags stay valid all 4 years until graduation!
+"""
 
 from __future__ import annotations
 
@@ -13,11 +17,17 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "cadets.json"
 
 
-def build_redirect_html(cadet: dict, info: dict) -> str:
+def get_cohort_code(info: dict) -> str:
+    year = str(info.get("currentYear", 1))
+    mapping = info.get("cohortByYear", {})
+    return str(mapping.get(year, "319"))
+
+
+def build_redirect_html(cadet: dict, info: dict, cohort_code: str) -> str:
     cid = html.escape(str(cadet["id"]))
-    code = html.escape(str(cadet["code"]))
+    code = html.escape(f"{cohort_code}-{cid}")
     name = html.escape(str(cadet["name"]))
-    cohort = html.escape(str(info["cohort"]))
+    cohort = html.escape(f"{cohort_code}-р дамжаа")
     school = html.escape(str(info["school"]))
     program = html.escape(str(info["program"]))
     base_url = info["baseUrl"].rstrip("/")
@@ -38,7 +48,7 @@ def build_redirect_html(cadet: dict, info: dict) -> str:
   <meta property="og:description" content="{desc}">
   <meta property="og:image" content="{og_image}">
   <meta property="og:url" content="{canonical}">
-  <meta name="theme-color" content="#0d0f12">
+  <meta name="theme-color" content="#0c0e11">
   <meta http-equiv="refresh" content="0; url={target}">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <style>
@@ -47,13 +57,13 @@ def build_redirect_html(cadet: dict, info: dict) -> str:
       min-height: 100svh;
       display: grid;
       place-items: center;
-      background: #0d0f12;
+      background: #0c0e11;
       color: #d5dae2;
       font-family: system-ui, -apple-system, sans-serif;
       text-align: center;
       padding: 1.5rem;
     }}
-    a {{ color: #dfb972; }}
+    a {{ color: #ecd194; }}
   </style>
   <script>location.replace({json.dumps(target)});</script>
 </head>
@@ -67,27 +77,29 @@ def build_redirect_html(cadet: dict, info: dict) -> str:
 def main() -> None:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     info = data["classInfo"]
+    cohort_code = get_cohort_code(info)
     base_url = info["baseUrl"].rstrip("/")
     cadets = data["cadets"]
 
     rows = []
     for cadet in cadets:
         cid = str(cadet["id"]).strip()
+        code = f"{cohort_code}-{cid}"
         folder = ROOT / cid
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(
-            build_redirect_html(cadet, info), encoding="utf-8"
+            build_redirect_html(cadet, info, cohort_code), encoding="utf-8"
         )
         short_url = f"{base_url}/{cid}"
-        rows.append((cid, cadet["code"], cadet["name"], cadet["role"], short_url))
+        rows.append((cid, code, cadet["name"], cadet["role"], short_url))
 
     csv_path = ROOT / "nfc-urls.csv"
     with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["ID", "Code", "Name", "Role", "NFC_URL"])
+        writer.writerow(["ID", "CurrentCode", "Name", "Role", "Permanent_NFC_URL"])
         writer.writerows(rows)
 
-    print(f"Generated {len(rows)} cadet redirect pages and {csv_path.name}.")
+    print(f"Generated {len(rows)} cadet redirect pages (cohort {cohort_code}) and {csv_path.name}.")
 
 
 if __name__ == "__main__":

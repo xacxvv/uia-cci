@@ -38,13 +38,6 @@
         "icon": "calendar"
       },
       {
-        "title": "Ангийн Instagram хуудас",
-        "subtitle": "Мэдээ, зураг, хамт олны дурсамж (@handle солино)",
-        "url": "#class-instagram-placeholder",
-        "tag": "Instagram",
-        "icon": "instagram"
-      },
-      {
         "title": "Linux & Сүлжээ — Cheat Sheet",
         "subtitle": "Суурь командууд, порт, TCP/IP лавлах",
         "url": "https://cheatography.com/davechild/cheat-sheets/linux-command-line/",

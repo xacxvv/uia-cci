@@ -84,18 +84,13 @@ python3 scripts/build_nfc_pages.py
 
 ---
 
-## 6. Ангийн дарга хуваарь оруулах эрх нээх
+## 6. Ангийн дарга мэдээлэл шинэчлэх (GitHub + Codex / Claude Code / AGY)
 
-Хуурамч нууц үг код дотор нуух нь аюулгүй биш (хэн ч `View Source`-оор харна!). Тиймээс **бодит нэвтрэх эрхээр** [`data/schedules.json`](data/schedules.json) файлыг шинэчилдэг:
-
-1. **GitHub → Settings → Collaborators → Add people** дээр **ангийн даргын** GitHub username-ийг нэмж урина.
-2. Урилгаа зөвшөөрсний дараа ангийн дарга сайт дээрх **`Хуваарь → Дарга засах ↗`** товч дээр дараад:
-   * **`classes`** — хичээлийн хуваарь
-   * **`exams`** — шалгалтын хуваарь
-   * **`duty`** — жижүүрийн хуваарь
-   * **`updatedAt`** — шинэчилсэн огноо
-   засаад **Commit changes** хийхэд ~1 минутад бүх 19 сонсогчийн утсан дээр автоматаар шинэчлэгдэнэ!
-
-*(Ирээдүйд GitHub биш **Google Sign-In + энгийн утасны форм** хэрэгтэй бол Firebase Auth/Firestore эсвэл Google Sheet-тэй холбох боломжтой.)*
+1. Ангийн даргадаа **GitHub хаяг** нээлгээд, **GitHub → Settings → Collaborators → Add people** дээр энэ репог хуваалцана.
+2. Урилгаа зөвшөөрсний дараа ангийн дарга **Codex**, **Claude Code**, эсвэл **AGY (Antigravity)** ашиглан:
+   * [`data/schedules.json`](data/schedules.json) — `classes` (хичээл), `exams` (шалгалт), `duty` (жижүүр), `updatedAt` (огноо)
+   * [`data/cadets.json`](data/cadets.json) — 19 сонсогчийн нэр, үүрэг, Instagram/Telegram `@username` *(хуучин/шинэ мэдээлэл өөрчилбөл `python3 scripts/build_nfc_pages.py` ажиллуулна)*
+   шинэчлээд `main` салаа руу **commit & push** хийхэд ~1 минутад бүх 19 сонсогчийн утсан дээр автоматаар шинэчлэгдэнэ.
+3. **OPSEC сануулга:** Репо нь олон нийтэд нээлттэй тул регистрийн дугаар, гэрийн хаяг, хувийн утасны дугаар, нууц үг **хэзээ ч бүү оруулаарай.**
 
 

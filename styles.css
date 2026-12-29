@@ -767,7 +767,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .sched-foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 0.65rem;
   padding-top: 0.65rem;
   border-top: 1px solid rgba(255, 255, 255, 0.06);

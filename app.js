@@ -457,7 +457,6 @@ function renderCadet(cadet, withIntro = false) {
 function renderSchedules(kind = 'classes') {
   const list = document.getElementById('sched-list');
   const updated = document.getElementById('sched-updated');
-  const editLink = document.getElementById('sched-edit-link');
   if (!list) return;
 
   const sched = state.schedules;
@@ -468,9 +467,6 @@ function renderSchedules(kind = 'classes') {
 
   if (updated) {
     updated.textContent = sched.updatedAt ? `Шинэчилсэн: ${sched.updatedAt}` : 'Шинэчилсэн: —';
-  }
-  if (editLink && sched.editUrl) {
-    editLink.href = sched.editUrl;
   }
 
   document.querySelectorAll('.seg-btn[data-sched]').forEach((btn) => {
